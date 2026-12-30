@@ -441,7 +441,7 @@ editor_open_view_class_init (EditorOpenViewClass *klass)
                   NULL,
                   G_TYPE_NONE, 0);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-open-view.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-open-view.ui");
   gtk_widget_class_set_css_name (widget_class, "openview");
   gtk_widget_class_bind_template_child (widget_class, EditorOpenView, empty);
   gtk_widget_class_bind_template_child (widget_class, EditorOpenView, open_button);

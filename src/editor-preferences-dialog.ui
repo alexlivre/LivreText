@@ -5,7 +5,7 @@
   <requires lib="GtkSource" version="5.0"/>
   <template class="EditorPreferencesDialog" parent="AdwPreferencesDialog">
     <style>
-      <class name="org-gnome-TextEditor"/>
+      <class name="dev-alexlivre-LivreText"/>
       <class name="preferences"/>
     </style>
     <child>
@@ -214,7 +214,7 @@
               <object class="AdwSwitchRow" id="restore_session">
                 <property name="title" translatable="yes">_Restore Session</property>
                 <property name="use-underline">true</property>
-                <property name="subtitle" translatable="yes">Return to your previous session when Text Editor is started</property>
+                <property name="subtitle" translatable="yes">Return to your previous session when LivreText is started</property>
                 <property name="active" bind-source="clear_history_group" bind-property="sensitive" bind-flags="sync-create|bidirectional"/>
               </object>
             </child>

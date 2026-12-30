@@ -10,12 +10,12 @@ include:
       meson-options: "-Ddevelopment=true"
 
 variables:
-    MANIFEST_PATH: "org.gnome.TextEditor.Devel.json"
+    MANIFEST_PATH: "dev.alexlivre.LivreText.Devel.json"
     MESON_ARGS: "-Ddevelopment=true"
-    FLATPAK_MODULE: "gnome-text-editor"
-    APP_ID: "org.gnome.TextEditor.Devel"
+    FLATPAK_MODULE: "livretext"
+    APP_ID: "dev.alexlivre.LivreText.Devel"
     RUNTIME_REPO: "https://nightly.gnome.org/gnome-nightly.flatpakrepo"
-    BUNDLE: "org.gnome.TextEditor.Devel.flatpak"
+    BUNDLE: "dev.alexlivre.LivreText.Devel.flatpak"
 
 .only-default:
     only:

@@ -119,7 +119,7 @@ editor_print_operation_begin_print (GtkPrintOperation *operation,
   gboolean use_system_font;
   gboolean show_line_numbers;
 
-  settings = g_settings_new ("org.gnome.TextEditor");
+  settings = g_settings_new ("dev.alexlivre.LivreText");
   use_system_font = g_settings_get_boolean (settings, "use-system-font");
   custom_font = g_settings_get_string (settings, "custom-font");
 

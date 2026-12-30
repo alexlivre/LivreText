@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+	<id>@app_id@</id>
+	<metadata_license>CC0-1.0</metadata_license>
+	<project_license>GPL-3.0-or-later</project_license>
+  <developer id="dev.alexlivre">
+    <name>AlexLivre</name>
+  </developer>
+  <launchable type="desktop-id">@app_id@.desktop</launchable>
+  <name>LivreText</name>
+  <summary>Edit text files</summary>
+  <description>
+    <p>LivreText is a simple text editor focused on session management and a clean default experience.</p>
+    <p>This is an unofficial fork based on GNOME Text Editor and is not affiliated with or endorsed by the GNOME Foundation.</p>
+	</description>
+
+  <url type="homepage">https://github.com/alexlivre/LivreText</url>
+  <url type="bugtracker">https://github.com/alexlivre/LivreText/issues</url>
+  <url type="vcs-browser">https://github.com/alexlivre/LivreText</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#e2dfd6</color>
+    <color type="primary" scheme_preference="dark">#676759</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <translation type="gettext">livretext</translation>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+    <internet>offline-only</internet>
+  </requires>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <releases>
+    <release version="51.0" date="2026-09-14" type="development"/>
+  </releases>
+</component>

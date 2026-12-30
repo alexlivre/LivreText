@@ -168,7 +168,7 @@ editor_properties_panel_class_init (EditorPropertiesPanelClass *klass)
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-properties-panel.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-properties-panel.ui");
 
   gtk_widget_class_bind_template_child (widget_class, EditorPropertiesPanel, properties);
   gtk_widget_class_bind_template_child (widget_class, EditorPropertiesPanel, open_image);

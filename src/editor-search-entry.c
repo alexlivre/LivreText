@@ -159,7 +159,7 @@ editor_search_entry_class_init (EditorSearchEntryClass *klass)
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BOX_LAYOUT);
   gtk_widget_class_set_css_name (widget_class, "entry");
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-search-entry.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-search-entry.ui");
   gtk_widget_class_bind_template_child (widget_class, EditorSearchEntry, clear);
   gtk_widget_class_bind_template_child (widget_class, EditorSearchEntry, info);
   gtk_widget_class_bind_template_child (widget_class, EditorSearchEntry, text);

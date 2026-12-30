@@ -23,7 +23,7 @@
   <title>Undoing, redoing, and discarding changes</title>
 
   <p>
-    GNOME Text Editor automatically keeps track of changes made while editing 
+    LivreText automatically keeps track of changes made while editing 
     a file.
     Changes can be undone and redone while editing, making it easy to fix
     mistakes.

@@ -365,7 +365,7 @@ editor_window_actions_open_cb (GtkWidget  *widget,
     }
   else
     {
-      g_autoptr(GSettings) settings = g_settings_new ("org.gnome.TextEditor");
+      g_autoptr(GSettings) settings = g_settings_new ("dev.alexlivre.LivreText");
       g_autofree char *uri = g_settings_get_string (settings, "last-save-directory");
 
       if (uri && uri[0])
@@ -761,7 +761,7 @@ _editor_window_actions_init (EditorWindow *self)
 
   g_assert (EDITOR_IS_WINDOW (self));
 
-  settings = g_settings_new ("org.gnome.TextEditor");
+  settings = g_settings_new ("dev.alexlivre.LivreText");
   group = g_simple_action_group_new ();
 
   for (guint i = 0; i < G_N_ELEMENTS (setting_keys); i++)

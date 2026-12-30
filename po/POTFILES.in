@@ -1,8 +1,8 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-data/org.gnome.TextEditor.desktop.in.in
-data/org.gnome.TextEditor.metainfo.xml.in.in
-data/org.gnome.TextEditor.gschema.xml
+data/dev.alexlivre.LivreText.desktop.in.in
+data/dev.alexlivre.LivreText.metainfo.xml.in.in
+data/dev.alexlivre.LivreText.gschema.xml
 src/styles/builder-dark.xml
 src/styles/builder.xml
 src/styles/printing.xml

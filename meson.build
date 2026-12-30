@@ -1,4 +1,4 @@
-project('gnome-text-editor', 'c',
+project('livretext', 'c',
           version: '52.alpha',
     meson_version: '>= 0.60.0',
   default_options: [ 'warning_level=2', 'c_std=gnu17' ],
@@ -10,9 +10,9 @@ gnome = import('gnome')
 i18n = import('i18n')
 
 if get_option('development')
-  app_id = 'org.gnome.TextEditor.Devel'
+  app_id = 'dev.alexlivre.LivreText.Devel'
 else
-  app_id = 'org.gnome.TextEditor'
+  app_id = 'dev.alexlivre.LivreText'
 endif
 # Various optimizations for non-debug builds including disabling of
 # cast checks, asserts, and additional link options.
@@ -75,13 +75,13 @@ config_h = configuration_data()
 config_h.set('HAVE_MALLOC_TRIM', cc.has_function('malloc_trim', prefix: '#include <malloc.h>'))
 config_h.set_quoted('APP_ID', app_id)
 config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
-config_h.set_quoted('GETTEXT_PACKAGE', 'gnome-text-editor')
+config_h.set_quoted('GETTEXT_PACKAGE', 'livretext')
 config_h.set_quoted('LOCALEDIR', join_paths(get_option('prefix'), get_option('localedir')))
-config_h.set_quoted('PACKAGE_WEBSITE', 'https://gitlab.gnome.org/GNOME/gnome-text-editor')
+config_h.set_quoted('PACKAGE_WEBSITE', 'https://github.com/alexlivre/LivreText')
 config_h.set_quoted('PACKAGE_BUGREPORTS', get_option('bugreport_url'))
 config_h.set_quoted('PACKAGE_ICON_NAME', app_id)
-config_h.set_quoted('PACKAGE_NAME', 'Text Editor')
-config_h.set_quoted('PACKAGE_DATADIR', join_paths(get_option('prefix'), get_option('datadir'), 'gnome-text-editor'))
+config_h.set_quoted('PACKAGE_NAME', 'LivreText')
+config_h.set_quoted('PACKAGE_DATADIR', join_paths(get_option('prefix'), get_option('datadir'), 'livretext'))
 config_h.set10('DEVELOPMENT_BUILD', get_option('development'))
 
 global_c_args = [

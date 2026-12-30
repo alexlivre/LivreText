@@ -234,7 +234,7 @@ editor_sidebar_row_class_init (EditorSidebarRowClass *klass)
   object_class->get_property = editor_sidebar_row_get_property;
   object_class->set_property = editor_sidebar_row_set_property;
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-sidebar-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-sidebar-row.ui");
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
   gtk_widget_class_bind_template_child (widget_class, EditorSidebarRow, age);
   gtk_widget_class_bind_template_child (widget_class, EditorSidebarRow, empty);

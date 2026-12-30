@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="gnome-text-editor">
-  <flags id="org.gnome.TextEditor.DrawSpaces">
+<schemalist gettext-domain="livretext">
+  <flags id="dev.alexlivre.LivreText.DrawSpaces">
     <value nick="space" value="1"/>
     <value nick="tab" value="2"/>
     <value nick="newline" value="4"/>
@@ -9,7 +9,7 @@
     <value nick="text" value="32"/>
     <value nick="trailing" value="64"/>
   </flags>
-  <schema id="org.gnome.TextEditor" path="/org/gnome/TextEditor/">
+  <schema id="dev.alexlivre.LivreText" path="/dev/alexlivre/LivreText/">
     <key name="auto-save-delay" type="u">
       <range min="1" max="300"/>
       <default>3</default>
@@ -106,17 +106,17 @@
     <key name="discover-settings" type="b">
       <default>true</default>
       <summary>Discover File Settings</summary>
-      <description>If enabled, then Text Editor will try to discover file settings from modelines, editorconfig, or per-language defaults.</description>
+      <description>If enabled, then LivreText will try to discover file settings from modelines, editorconfig, or per-language defaults.</description>
     </key>
     <key name="spellcheck" type="b">
       <default>true</default>
       <summary>Automatically check spelling</summary>
-      <description>If enabled, then Text Editor will check spelling as you type.</description>
+      <description>If enabled, then LivreText will check spelling as you type.</description>
     </key>
     <key name="restore-session" type="b">
       <default>true</default>
       <summary>Restore session</summary>
-      <description>When Text Editor is running, restore the previous session.</description>
+      <description>When LivreText is running, restore the previous session.</description>
     </key>
     <key name="recolor-window" type="b">
       <default>true</default>
@@ -130,14 +130,14 @@
       </choices>
       <default>'default'</default>
       <summary>Keybindings</summary>
-      <description>The keybindings to use within Text Editor.</description>
+      <description>The keybindings to use within LivreText.</description>
     </key>
     <key name="last-save-directory" type="s">
       <default>''</default>
       <summary>Last Save Directory</summary>
       <description>The directory last used in a save or save-as dialog.</description>
     </key>
-    <key name="draw-spaces" flags="org.gnome.TextEditor.DrawSpaces">
+    <key name="draw-spaces" flags="dev.alexlivre.LivreText.DrawSpaces">
       <default>[]</default>
       <summary>Draw Spaces</summary>
       <description>The various types of spaces to draw in the editor.</description>

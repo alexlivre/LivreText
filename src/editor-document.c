@@ -619,7 +619,7 @@ editor_document_constructed (GObject *object)
   GtkTextIter iter;
 
   if (shared_settings == NULL)
-    shared_settings = g_settings_new ("org.gnome.TextEditor");
+    shared_settings = g_settings_new ("dev.alexlivre.LivreText");
 
   G_OBJECT_CLASS (editor_document_parent_class)->constructed (object);
 

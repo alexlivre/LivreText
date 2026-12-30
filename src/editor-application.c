@@ -348,7 +348,7 @@ editor_application_startup (GApplication *application)
                                               GTK_STYLE_PROVIDER_PRIORITY_THEME+1);
 
   gtk_icon_theme_add_resource_path (gtk_icon_theme_get_for_display (display),
-                                    "/org/gnome/TextEditor/icons");
+                                    "/dev/alexlivre/LivreText/icons");
 
   gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.quit", quit_accels);
   gtk_application_set_accels_for_action (GTK_APPLICATION (self), "app.help", help_accels);
@@ -383,7 +383,7 @@ editor_application_startup (GApplication *application)
     }
 
   schemes = gtk_source_style_scheme_manager_get_default ();
-  gtk_source_style_scheme_manager_prepend_search_path (schemes, "resource:///org/gnome/TextEditor/gtksourceview/styles/");
+  gtk_source_style_scheme_manager_prepend_search_path (schemes, "resource:///dev/alexlivre/LivreText/gtksourceview/styles/");
   /* add also the user local style folder which is different from the flatpak style folder */
   style_path = g_build_filename (g_get_home_dir (), ".local", "share", "gtksourceview-5", "styles", NULL);
   gtk_source_style_scheme_manager_prepend_search_path (schemes, style_path);
@@ -636,7 +636,7 @@ editor_application_constructed (GObject *object)
   G_OBJECT_CLASS (editor_application_parent_class)->constructed (object);
 
   g_application_set_application_id (G_APPLICATION (self), APP_ID);
-  g_application_set_resource_base_path (G_APPLICATION (self), "/org/gnome/TextEditor");
+  g_application_set_resource_base_path (G_APPLICATION (self), "/dev/alexlivre/LivreText");
 
   description = g_strdup_printf ("%s %s", _("Bugs may be reported at:"), PACKAGE_BUGREPORTS);
   g_application_set_option_context_description (G_APPLICATION (self), description);
@@ -768,7 +768,7 @@ editor_application_class_init (EditorApplicationClass *klass)
 static const GOptionEntry entries[] = {
   { "ignore-session", 'i', 0, G_OPTION_ARG_NONE, NULL, N_("Do not restore session at startup") },
   { "new-window", 'n', 0, G_OPTION_ARG_NONE, NULL, N_("Open provided files in a new window") },
-  { "standalone", 's', 0, G_OPTION_ARG_NONE, NULL, N_("Run a new instance of Text Editor (implies --ignore-session)") },
+  { "standalone", 's', 0, G_OPTION_ARG_NONE, NULL, N_("Run a new instance of LivreText (implies --ignore-session)") },
   { "version", 0, 0, G_OPTION_ARG_NONE, NULL, N_("Print version information and exit") },
   { 0 }
 };
@@ -776,7 +776,7 @@ static const GOptionEntry entries[] = {
 static void
 editor_application_init (EditorApplication *self)
 {
-  self->settings = g_settings_new ("org.gnome.TextEditor");
+  self->settings = g_settings_new ("dev.alexlivre.LivreText");
   self->session = _editor_session_new ();
   self->system_font_name = g_strdup ("Monospace 11");
   self->open_at_position = g_hash_table_new_full ((GHashFunc)g_file_hash,

@@ -5,7 +5,7 @@
   <template class="EditorLanguageDialog" parent="AdwDialog">
     <property name="title" translatable="yes">Document Type</property>
     <style>
-      <class name="org-gnome-TextEditor"/>
+      <class name="dev-alexlivre-LivreText"/>
       <class name="language-dialog"/>
     </style>
     <property name="child">

@@ -848,7 +848,7 @@ transform_window_title (GBinding     *binding,
 
   g_value_take_string (to,
                        /* translators: the first %s is replaced with the title, the second %s is replaced with the subtitle */
-                       g_strdup_printf (_("%s (%s) - Text Editor"),
+                       g_strdup_printf (_("%s (%s) - LivreText"),
                                         title, subtitle));
 
   return TRUE;
@@ -1173,7 +1173,7 @@ editor_window_class_init (EditorWindowClass *klass)
                   NULL,
                   G_TYPE_NONE, 0);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-window.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-window.ui");
 
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, empty);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, indicator);
@@ -1288,7 +1288,7 @@ editor_window_init (EditorWindow *self)
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_SHIFT_END |
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_SHIFT_HOME);
 
-  self->settings = g_settings_new ("org.gnome.TextEditor");
+  self->settings = g_settings_new ("dev.alexlivre.LivreText");
 
   g_signal_connect_object (self->multi_layout,
                            "notify::layout-name",
@@ -1594,7 +1594,7 @@ _editor_window_remove_page (EditorWindow *self,
     }
 
   if (self->visible_page == NULL)
-    gtk_window_set_title (GTK_WINDOW (self), _("Text Editor"));
+    gtk_window_set_title (GTK_WINDOW (self), _("LivreText"));
 
   editor_window_update_inhibit (self);
 }

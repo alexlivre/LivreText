@@ -14,7 +14,7 @@ dialog.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview:not
               0 2px 6px 2px alpha(black, .03);
 }
 @media (prefers-contrast: more) {
-  dialog.org-gnome-TextEditor.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview:not(.selected) {
+  dialog.dev-alexlivre-LivreText.preferences preferencesgroup flowboxchild GtkSourceStyleSchemePreview:not(.selected) {
     box-shadow: 0 0 0 1px @borders,
                 0 1px 3px 1px alpha(black, .07),
                 0 2px 6px 2px alpha(black, .03);
@@ -45,10 +45,10 @@ checkbutton.editor-menu-check check:checked {
 }
 
 /* EditorThemeSelector */
-window.org-gnome-TextEditor themeselector {
+window.dev-alexlivre-LivreText themeselector {
   margin: 9px;
 }
-window.org-gnome-TextEditor themeselector checkbutton {
+window.dev-alexlivre-LivreText themeselector checkbutton {
   padding: 0;
   min-height: 44px;
   min-width: 44px;
@@ -57,24 +57,24 @@ window.org-gnome-TextEditor themeselector checkbutton {
   border-radius: 9999px;
   box-shadow: inset 0 0 0 1px @borders;
 }
-window.org-gnome-TextEditor themeselector checkbutton.follow:checked,
-window.org-gnome-TextEditor themeselector checkbutton.light:checked,
-window.org-gnome-TextEditor themeselector checkbutton.dark:checked {
+window.dev-alexlivre-LivreText themeselector checkbutton.follow:checked,
+window.dev-alexlivre-LivreText themeselector checkbutton.light:checked,
+window.dev-alexlivre-LivreText themeselector checkbutton.dark:checked {
   box-shadow: inset 0 0 0 2px @theme_selected_bg_color;
 }
-window.org-gnome-TextEditor themeselector checkbutton.follow {
+window.dev-alexlivre-LivreText themeselector checkbutton.follow {
   background-image: linear-gradient(to bottom right, #fff 49.99%, #202020 50.01%);
 }
-window.org-gnome-TextEditor themeselector checkbutton.follow:dir(rtl) {
+window.dev-alexlivre-LivreText themeselector checkbutton.follow:dir(rtl) {
   background-image: linear-gradient(to bottom left, #fff 49.99%, #202020 50.01%);
 }
-window.org-gnome-TextEditor themeselector checkbutton.light {
+window.dev-alexlivre-LivreText themeselector checkbutton.light {
   background-color: #fff;
 }
-window.org-gnome-TextEditor themeselector checkbutton.dark {
+window.dev-alexlivre-LivreText themeselector checkbutton.dark {
   background-color: #202020;
 }
-window.org-gnome-TextEditor themeselector checkbutton radio {
+window.dev-alexlivre-LivreText themeselector checkbutton radio {
   -gtk-icon-source: none;
   border: none;
   background: none;
@@ -84,10 +84,10 @@ window.org-gnome-TextEditor themeselector checkbutton radio {
   transform: translate(27px, 14px);
   padding: 2px;
 }
-window.org-gnome-TextEditor themeselector checkbutton radio:dir(rtl) {
+window.dev-alexlivre-LivreText themeselector checkbutton radio:dir(rtl) {
   transform: translate(-27px, 14px);
 }
-window.org-gnome-TextEditor checkbutton.theme-selector radio:checked {
+window.dev-alexlivre-LivreText checkbutton.theme-selector radio:checked {
   -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
   background-color: @theme_selected_bg_color;
   color: @theme_selected_fg_color;
@@ -96,22 +96,22 @@ window.org-gnome-TextEditor checkbutton.theme-selector radio:checked {
 
 /* EditorOpenView */
 
-window.org-gnome-TextEditor .open-popover contents {
+window.dev-alexlivre-LivreText .open-popover contents {
   padding: 0;
 }
-window.org-gnome-TextEditor openview listview {
+window.dev-alexlivre-LivreText openview listview {
   margin-bottom: 3px;
   background: none;
   color: inherit;
 }
-window.org-gnome-TextEditor openview listview row {
+window.dev-alexlivre-LivreText openview listview row {
   border-radius: 9px;
   margin: 3px 6px;
 }
-window.org-gnome-TextEditor openview listview row:first-child {
+window.dev-alexlivre-LivreText openview listview row:first-child {
   margin-top: 6px;
 }
-window.org-gnome-TextEditor openview listview row button {
+window.dev-alexlivre-LivreText openview listview row button {
   padding: 3px;
   margin: 0;
   min-height: 24px;
@@ -121,7 +121,7 @@ window.org-gnome-TextEditor openview listview row button {
 
 /* EditorSearchBar */
 
-window.org-gnome-TextEditor page .searchbar button.flat.circular {
+window.dev-alexlivre-LivreText page .searchbar button.flat.circular {
   min-width: 24px;
   min-height: 24px;
   margin: 0px;

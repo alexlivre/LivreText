@@ -5,13 +5,13 @@
   <key>CFBundleGetInfoString</key>
   <string>@app_name@</string>
   <key>CFBundleExecutable</key>
-  <string>gnome-text-editor</string>
+  <string>livretext</string>
   <key>CFBundleIdentifier</key>
   <string>@app_id@</string>
   <key>CFBundleName</key>
   <string>@app_id@</string>
   <key>CFBundleIconFile</key>
-  <string>org.gnome.TextEditor.icns</string>
+  <string>dev.alexlivre.LivreText.icns</string>
   <key>CFBundleShortVersionString</key>
   <string>@app_version@</string>
   <key>CFBundleInfoDictionaryVersion</key>

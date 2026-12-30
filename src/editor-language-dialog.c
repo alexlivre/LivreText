@@ -323,7 +323,7 @@ editor_language_dialog_class_init (EditorLanguageDialogClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-language-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-language-dialog.ui");
 
   gtk_widget_class_bind_template_child (widget_class, EditorLanguageDialog, group);
   gtk_widget_class_bind_template_child (widget_class, EditorLanguageDialog, list_box);

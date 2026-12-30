@@ -13,13 +13,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "The GNOME Project"
-      VALUE "FileDescription", "GNOME Text Editor"
+      VALUE "CompanyName", "AlexLivre"
+      VALUE "FileDescription", "LivreText"
       VALUE "FileVersion", "@GTE_VERSION@"
-      VALUE "InternalName", "gnome-text-editor"
-      VALUE "LegalCopyright", "Copyright (C) 2020-2024 The GNOME Project."
-      VALUE "OriginalFilename", "gnome-text-editor.exe"
-      VALUE "ProductName", "GNOME Text Editor"
+      VALUE "InternalName", "livretext"
+      VALUE "LegalCopyright", "Copyright (C) 2020-2025 Christian Hergert, et al. Fork by AlexLivre."
+      VALUE "OriginalFilename", "livretext.exe"
+      VALUE "ProductName", "LivreText"
       VALUE "ProductVersion", "@GTE_VERSION@"
     END
   END

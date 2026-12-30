@@ -54,7 +54,7 @@ editor_position_label_class_init (EditorPositionLabelClass *klass)
   object_class->dispose = editor_position_label_dispose;
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-position-label.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-position-label.ui");
   gtk_widget_class_set_css_name (widget_class, "positionlabel");
   gtk_widget_class_bind_template_child (widget_class, EditorPositionLabel, box);
   gtk_widget_class_bind_template_child (widget_class, EditorPositionLabel, column);

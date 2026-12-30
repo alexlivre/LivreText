@@ -1192,7 +1192,7 @@ editor_page_class_init (EditorPageClass *klass)
   _editor_page_class_actions_init (klass);
 
   gtk_widget_class_set_css_name (widget_class, "page");
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-page.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-page.ui");
   gtk_widget_class_bind_template_child (widget_class, EditorPage, bottom_bars);
   gtk_widget_class_bind_template_child (widget_class, EditorPage, goto_line_revealer);
   gtk_widget_class_bind_template_child (widget_class, EditorPage, goto_line_entry);
@@ -1226,7 +1226,7 @@ editor_page_init (EditorPage *self)
   GtkDropTarget *dest;
 
   if (app_settings == NULL)
-    app_settings = g_settings_new ("org.gnome.TextEditor");
+    app_settings = g_settings_new ("dev.alexlivre.LivreText");
 
   self->cancellable = g_cancellable_new ();
 
@@ -1549,7 +1549,7 @@ editor_page_save_as_cb (GObject      *object,
 
   {
     g_autoptr(GFile) directory = g_file_get_parent (dest);
-    g_autoptr(GSettings) settings = g_settings_new ("org.gnome.TextEditor");
+    g_autoptr(GSettings) settings = g_settings_new ("dev.alexlivre.LivreText");
     g_autofree char *uri = g_file_get_uri (directory);
 
     g_settings_set_string (settings, "last-save-directory", uri);
@@ -1581,7 +1581,7 @@ _editor_page_save_as (EditorPage *self,
 
   g_return_if_fail (EDITOR_IS_PAGE (self));
 
-  settings = g_settings_new ("org.gnome.TextEditor");
+  settings = g_settings_new ("dev.alexlivre.LivreText");
   uri = g_settings_get_string (settings, "last-save-directory");
   if (uri && uri[0])
     directory = g_file_new_for_uri (uri);

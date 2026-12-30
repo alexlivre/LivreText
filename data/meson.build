@@ -3,7 +3,7 @@ if host_machine.system() not in ['windows', 'darwin']
 desktop_file_in_config = configuration_data()
 desktop_file_in_config.set('app_id', app_id)
 desktop_file_in = configure_file(
-          input: 'org.gnome.TextEditor.desktop.in.in',
+          input: 'dev.alexlivre.LivreText.desktop.in.in',
          output: '@0@.desktop.in'.format(app_id),
   configuration: desktop_file_in_config,
 )
@@ -28,7 +28,7 @@ endif
 appconf = configuration_data()
 appconf.set('app_id', app_id)
 appstream_file_in = configure_file(
-          input: 'org.gnome.TextEditor.metainfo.xml.in.in',
+          input: 'dev.alexlivre.LivreText.metainfo.xml.in.in',
          output: '@0@.metainfo.xml.in'.format(app_id),
   configuration: appconf,
 )
@@ -53,7 +53,7 @@ dbusconf = configuration_data()
 dbusconf.set('bindir', join_paths(get_option('prefix'), get_option('bindir')))
 dbusconf.set('app_id', app_id)
 configure_file(
-          input: 'org.gnome.TextEditor.service.in',
+          input: 'dev.alexlivre.LivreText.service.in',
          output: '@0@.service'.format(app_id),
   configuration: dbusconf,
    install_dir: join_paths(get_option('datadir'), 'dbus-1', 'services'),
@@ -62,7 +62,7 @@ configure_file(
 endif
 
 gnome.compile_schemas(build_by_default: true)
-install_data('org.gnome.TextEditor.gschema.xml',
+install_data('dev.alexlivre.LivreText.gschema.xml',
   install_dir: join_paths(get_option('datadir'), 'glib-2.0/schemas')
 )
 

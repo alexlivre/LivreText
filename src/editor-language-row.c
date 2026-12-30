@@ -146,7 +146,7 @@ editor_language_row_class_init (EditorLanguageRowClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-language-row.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-language-row.ui");
   gtk_widget_class_bind_template_child (widget_class, EditorLanguageRow, image);
 }
 

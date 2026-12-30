@@ -583,7 +583,7 @@ static void
 editor_preferences_dialog_constructed (GObject *object)
 {
   EditorPreferencesDialog *self = (EditorPreferencesDialog *)object;
-  g_autoptr(GSettings) settings = g_settings_new ("org.gnome.TextEditor");
+  g_autoptr(GSettings) settings = g_settings_new ("dev.alexlivre.LivreText");
 
   G_OBJECT_CLASS (editor_preferences_dialog_parent_class)->constructed (object);
 
@@ -668,7 +668,7 @@ editor_preferences_dialog_class_init (EditorPreferencesDialogClass *klass)
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-preferences-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-preferences-dialog.ui");
 
   gtk_widget_class_bind_template_child (widget_class, EditorPreferencesDialog, buffer);
   gtk_widget_class_bind_template_child (widget_class, EditorPreferencesDialog, character_row);
@@ -719,7 +719,7 @@ editor_preferences_dialog_init (EditorPreferencesDialog *self)
     }
   G_GNUC_END_IGNORE_DEPRECATIONS
 
-  self->settings = g_settings_new ("org.gnome.TextEditor");
+  self->settings = g_settings_new ("dev.alexlivre.LivreText");
   g_settings_bind (self->settings, "use-system-font",
                    self->use_custom_font, "active",
                    G_SETTINGS_BIND_DEFAULT | G_SETTINGS_BIND_INVERT_BOOLEAN);

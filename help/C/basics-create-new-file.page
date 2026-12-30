@@ -21,7 +21,7 @@
 
   <title>Create a new file</title>
 
-  <p>In GNOME Text Editor a new file can be created in several ways:</p>
+  <p>In LivreText a new file can be created in several ways:</p>
 
   <list>
     <item><p>Use the <gui>New tab</gui> button.</p></item>
@@ -29,6 +29,6 @@
   </list>
 
   <p>A new document is by default in a state called <gui>Draft</gui>. The meaning of this is
-  that the document is automatically saved in the draft folder of GNOME Text Editor.</p>
+  that the document is automatically saved in the draft folder of LivreText.</p>
 
 </page>

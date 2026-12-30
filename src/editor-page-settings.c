@@ -648,7 +648,7 @@ editor_page_settings_init (EditorPageSettings *self)
   self->tab_width = 8;
   self->indent_width = -1;
   self->implicit_trailing_newline = TRUE;
-  self->settings = g_settings_new ("org.gnome.TextEditor");
+  self->settings = g_settings_new ("dev.alexlivre.LivreText");
 
   g_signal_connect_object (self->settings,
                            "changed::discover-settings",

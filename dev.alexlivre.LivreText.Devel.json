@@ -1,9 +1,9 @@
 {
-    "app-id" : "org.gnome.TextEditor.Devel",
+    "app-id" : "dev.alexlivre.LivreText.Devel",
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
-    "command" : "gnome-text-editor",
+    "command" : "livretext",
     "finish-args" : [
         "--device=dri",
         "--share=ipc",
@@ -125,16 +125,14 @@
             ]
         },
         {
-            "name" : "gnome-text-editor",
+            "name" : "livretext",
             "builddir" : true,
             "buildsystem" : "meson",
             "config-opts" : [ "-Ddevelopment=true" ],
             "sources" : [
                 {
-                    "disable-shallow-clone" : true,
-                    "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/gnome-text-editor.git",
-                    "branch" : "main"
+                    "type" : "dir",
+                    "path" : "."
                 }
             ]
         }

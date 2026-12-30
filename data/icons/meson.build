@@ -6,7 +6,7 @@ install_data(
 )
 
 install_data(
-  'org.gnome.TextEditor-symbolic.svg',
+  'dev.alexlivre.LivreText-symbolic.svg',
   install_dir: join_paths(icondir, 'symbolic/apps'),
   rename: '@0@-symbolic.svg'.format(app_id),
 )

@@ -4,9 +4,9 @@
       id="index">
 
   <info>
-    <title type='link' role="trail">GNOME Text Editor</title>
-    <title type="link">GNOME Text Editor</title>
-    <title type="text">GNOME Text Editor</title>
+    <title type='link' role="trail">LivreText</title>
+    <title type="link">LivreText</title>
+    <title type="text">LivreText</title>
     <revision version="0.1" date="2021-07-21" status="draft"/>
     <revision pkgversion="40" date="2021-07-21" status="review"/>
 
@@ -23,12 +23,12 @@
 
     <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
 
-    <desc>Use <app>GNOME Text Editor</app> to edit text files.</desc>
+    <desc>Use <app>LivreText</app> to edit text files.</desc>
   </info>
 
   <title>
-    <media type="image" its:translate="no" mime="image/svg+xml" height="48px" width="48px" src="media/org.gnome.TextEditor.svg" />
-    GNOME Text Editor
+    <media type="image" its:translate="no" mime="image/svg+xml" height="48px" width="48px" src="media/dev.alexlivre.LivreText.svg" />
+    LivreText
   </title>
 
   <section id="basics">

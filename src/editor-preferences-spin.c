@@ -224,7 +224,7 @@ editor_preferences_spin_class_init (EditorPreferencesSpinClass *klass)
     g_param_spec_string ("schema-id",
                          "Schema Id",
                          "The identifier of the GSettings schema",
-                         "org.gnome.TextEditor",
+                         "dev.alexlivre.LivreText",
                          (G_PARAM_READWRITE | G_PARAM_CONSTRUCT_ONLY | G_PARAM_STATIC_STRINGS));
 
   properties [PROP_SCHEMA_KEY] =

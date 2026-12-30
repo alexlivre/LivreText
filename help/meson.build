@@ -10,7 +10,7 @@ pages = [
 
 media = [
   'media/search-recent.png',
-  'media/org.gnome.TextEditor.svg',
+  'media/dev.alexlivre.LivreText.svg',
 ]
 
 gnome.yelp(meson.project_name(),

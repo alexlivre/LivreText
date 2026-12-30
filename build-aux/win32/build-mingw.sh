@@ -32,7 +32,7 @@ MSYS2_ARG_CONV_EXCL="--prefix=" meson setup builddir --prefix="${MINGW_PREFIX}" 
         -Dlibdex:docs=false -Dlibdex:examples=false -Dlibdex:introspection=disabled -Dlibdex:tests=false -Dlibdex:vapi=false \
         -Dlibspelling:docs=false -Dlibspelling:introspection=disabled -Dlibspelling:sysprof=false -Dlibspelling:vapi=false
 meson compile -C builddir
-meson test -C builddir --suite gnome-text-editor
+meson test -C builddir --suite livretext
 
 # Copy required binaries into builddir
 cp -R ${MINGW_PREFIX}/bin/gdbus.exe builddir
@@ -46,7 +46,7 @@ DESTDIR=./portable_install meson install
 cd portable_install${MINGW_PREFIX}
 
 # Check for existence of gnometexteditor exe to check if compilation succeeded. If not exit with an error.
-CHECK_FILE="./bin/gnome-text-editor.exe"
+CHECK_FILE="./bin/livretext.exe"
 if test -f "$CHECK_FILE"
 then
     echo "$CHECK_FILE exists. Windows build can proceed."
@@ -70,6 +70,6 @@ gtk4-update-icon-cache.exe ./share/icons/hicolor
 # Write batch file to execute gte with proper environment variables
 echo "@echo off" >> ./execute_gte_proper_environent_variables.bat
 echo "set GSETTINGS_SCHEMA_DIR=%~dp0\share\glib-2.0\schemas" >> ./execute_gte_proper_environent_variables.bat
-echo "bin\gnome-text-editor.exe --standalone" >> ./execute_gte_proper_environent_variables.bat
+echo "bin\livretext.exe --standalone" >> ./execute_gte_proper_environent_variables.bat
 
-zip -r ../../../gnome-text-editor_${version}_$(uname -m).zip ./*
+zip -r ../../../livretext_${version}_$(uname -m).zip ./*

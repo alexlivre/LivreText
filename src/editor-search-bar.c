@@ -626,7 +626,7 @@ editor_search_bar_class_init (EditorSearchBarClass *klass)
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
   gtk_widget_class_set_css_name (widget_class, "searchbar");
-  gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/TextEditor/ui/editor-search-bar.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/alexlivre/LivreText/ui/editor-search-bar.ui");
   gtk_widget_class_bind_template_child (widget_class, EditorSearchBar, close_button);
   gtk_widget_class_bind_template_child (widget_class, EditorSearchBar, grid);
   gtk_widget_class_bind_template_child (widget_class, EditorSearchBar, move_previous);

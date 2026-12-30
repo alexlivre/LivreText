@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=@app_id@
-Exec=@bindir@/gnome-text-editor --gapplication-service
-

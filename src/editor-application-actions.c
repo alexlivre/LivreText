@@ -65,7 +65,7 @@ get_system_information (void)
 {
   GString *str = g_string_new (NULL);
   GtkSettings *gtk_settings = gtk_settings_get_default ();
-  g_autoptr(GSettings) settings = g_settings_new ("org.gnome.TextEditor");
+  g_autoptr(GSettings) settings = g_settings_new ("dev.alexlivre.LivreText");
   g_autoptr(GSettingsSchema) schema = NULL;
   g_autofree char *theme_name = NULL;
   const char *desktop_session;
@@ -142,7 +142,7 @@ get_system_information (void)
       g_autofree char *default_str = g_variant_print (default_value, TRUE);
       g_autofree char *value_str = NULL;
 
-      g_string_append_printf (str, "org.gnome.TextEditor %s = ", keys[i]);
+      g_string_append_printf (str, "dev.alexlivre.LivreText %s = ", keys[i]);
 
       if (user_value != NULL && !g_variant_equal (default_value, user_value))
         {
@@ -197,9 +197,10 @@ editor_application_actions_about_cb (GSimpleAction *action,
   window = editor_application_get_current_window (self);
 
   adw_show_about_dialog (GTK_WIDGET (window),
-                         "application-name", _("Text Editor"),
+                         "application-name", _("LivreText"),
                          "application-icon", PACKAGE_ICON_NAME,
-                         "developer-name", _("The GNOME Project"),
+                         "developer-name", _("AlexLivre"),
+                         "comments", _("Unofficial fork based on GNOME Text Editor. Not affiliated with or endorsed by the GNOME Foundation."),
 #if DEVELOPMENT_BUILD
                          "version", EDITOR_BUILD_IDENTIFIER,
 #else
@@ -229,7 +230,7 @@ editor_application_actions_help_cb (GSimpleAction *action,
   g_assert (EDITOR_IS_APPLICATION (self));
 
   context = gdk_display_get_app_launch_context (gdk_display_get_default ());
-  if (!g_app_info_launch_default_for_uri ("help:gnome-text-editor",
+  if (!g_app_info_launch_default_for_uri ("help:livretext",
                                           G_APP_LAUNCH_CONTEXT (context),
                                           &error))
     g_warning ("Failed to launch help: %s", error->message);
