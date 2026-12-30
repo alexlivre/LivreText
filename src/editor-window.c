@@ -458,6 +458,15 @@ editor_window_close_request (GtkWindow *window)
 
   g_assert (EDITOR_IS_WINDOW (self));
 
+  /* When session restore is enabled, close immediately without prompting;
+   * drafts and open tabs are persisted and restored on next launch.
+   */
+  if (_editor_session_get_restore_pages (EDITOR_SESSION_DEFAULT))
+    {
+      editor_window_do_close (self);
+      return GTK_WINDOW_CLASS (editor_window_parent_class)->close_request (window);
+    }
+
   /* If there are documents open that need to be saved, first
    * ask the user what they'd like us to do with them.
    */
@@ -1452,14 +1461,17 @@ editor_window_update_inhibit (EditorWindow *self)
 
   n_pages = editor_window_get_n_pages (self);
 
-  for (guint i = 0; i < n_pages; i++)
+  if (!_editor_session_get_restore_pages (EDITOR_SESSION_DEFAULT))
     {
-      EditorPage *page = editor_window_get_nth_page (self, i);
-
-      if (editor_page_get_is_modified (page))
+      for (guint i = 0; i < n_pages; i++)
         {
-          inhibit = TRUE;
-          break;
+          EditorPage *page = editor_window_get_nth_page (self, i);
+
+          if (editor_page_get_is_modified (page))
+            {
+              inhibit = TRUE;
+              break;
+            }
         }
     }
 

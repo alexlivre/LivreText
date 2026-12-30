@@ -47,6 +47,7 @@ struct _EditorSession
 
   guint               auto_save_delay;
   guint               auto_save_source;
+  guint               active_saves;
 
 
   guint               auto_save : 1;
@@ -54,6 +55,7 @@ struct _EditorSession
   guint               restore_pages : 1;
   guint               dirty : 1;
   guint               can_clear_history : 1;
+  guint               quit_when_saved : 1;
 };
 
 EditorSession *_editor_session_new                    (void);
@@ -83,6 +85,8 @@ void           _editor_session_forget                 (EditorSession  *self,
 void           _editor_session_mark_dirty             (EditorSession  *self);
 void           _editor_session_set_restore_pages      (EditorSession  *self,
                                                        gboolean        restore_pages);
+gboolean       _editor_session_get_restore_pages      (EditorSession  *self);
+void           _editor_session_request_quit           (EditorSession  *self);
 void           _editor_session_clear_history          (EditorSession  *self);
 
 G_END_DECLS

@@ -253,7 +253,7 @@ editor_application_actions_quit_cb (GObject      *object,
       return;
     }
 
-  g_application_quit (G_APPLICATION (self));
+  _editor_session_request_quit (session);
 }
 
 static void
@@ -287,23 +287,26 @@ editor_application_actions_quit (GSimpleAction *action,
   g_assert (G_IS_SIMPLE_ACTION (action));
   g_assert (EDITOR_IS_APPLICATION (self));
 
-  unsaved = g_ptr_array_new_with_free_func (g_object_unref);
-  for (guint i = 0; i < self->session->pages->len; i++)
+  if (!_editor_session_get_restore_pages (self->session))
     {
-      EditorPage *page = g_ptr_array_index (self->session->pages, i);
+      unsaved = g_ptr_array_new_with_free_func (g_object_unref);
+      for (guint i = 0; i < self->session->pages->len; i++)
+        {
+          EditorPage *page = g_ptr_array_index (self->session->pages, i);
 
-      if (editor_page_get_is_modified (page))
-        g_ptr_array_add (unsaved, g_object_ref (page));
-    }
+          if (editor_page_get_is_modified (page))
+            g_ptr_array_add (unsaved, g_object_ref (page));
+        }
 
-  if (unsaved->len > 0)
-    {
-      _editor_save_changes_dialog_run_async (gtk_application_get_active_window (GTK_APPLICATION (self)),
-                                             unsaved,
-                                             NULL,
-                                             editor_application_actions_confirm_cb,
-                                             g_object_ref (self));
-      return;
+      if (unsaved->len > 0)
+        {
+          _editor_save_changes_dialog_run_async (gtk_application_get_active_window (GTK_APPLICATION (self)),
+                                                 unsaved,
+                                                 NULL,
+                                                 editor_application_actions_confirm_cb,
+                                                 g_object_ref (self));
+          return;
+        }
     }
 
   editor_session_save_async (self->session,

@@ -275,6 +275,54 @@ editor_page_document_modified_changed_cb (EditorPage     *self,
 }
 
 static void
+editor_page_update_markdown_mode (EditorPage *self)
+{
+  GtkSourceLanguage *language;
+  gboolean is_md;
+
+  g_assert (EDITOR_IS_PAGE (self));
+
+  if (self->document == NULL)
+    return;
+
+  language = gtk_source_buffer_get_language (GTK_SOURCE_BUFFER (self->document));
+  is_md = editor_markdown_styler_is_markdown (language);
+
+  editor_source_view_set_markdown_mode (EDITOR_SOURCE_VIEW (self->view), is_md);
+
+  if (is_md)
+    {
+      if (!self->markdown_active)
+        {
+          self->saved_highlight_syntax =
+            gtk_source_buffer_get_highlight_syntax (GTK_SOURCE_BUFFER (self->document));
+          self->markdown_active = TRUE;
+        }
+
+      if (!_editor_document_get_loading (self->document))
+        {
+          gtk_source_buffer_set_highlight_syntax (GTK_SOURCE_BUFFER (self->document), FALSE);
+
+          if (self->markdown_styler != NULL)
+            {
+              editor_markdown_styler_set_active (self->markdown_styler, FALSE);
+              editor_markdown_styler_set_active (self->markdown_styler, TRUE);
+            }
+        }
+    }
+  else if (self->markdown_active)
+    {
+      self->markdown_active = FALSE;
+
+      if (self->markdown_styler != NULL)
+        editor_markdown_styler_set_active (self->markdown_styler, FALSE);
+
+      gtk_source_buffer_set_highlight_syntax (GTK_SOURCE_BUFFER (self->document),
+                                              self->saved_highlight_syntax || language != NULL);
+    }
+}
+
+static void
 editor_page_document_notify_loading_cb (EditorPage     *self,
                                         GParamSpec     *pspec,
                                         EditorDocument *document)
@@ -293,6 +341,8 @@ editor_page_document_notify_loading_cb (EditorPage     *self,
   if (!loading)
     {
       GtkTextIter iter;
+
+      editor_page_update_markdown_mode (self);
 
       /* Scroll to the cursor position, which may have moved
        * on very slow loading (large documents).
@@ -416,6 +466,8 @@ editor_page_document_notify_language_cb (EditorPage     *self,
   settings = editor_page_settings_new_for_document (document);
   editor_page_set_settings (self, settings);
 
+  editor_page_update_markdown_mode (self);
+
   g_object_notify_by_pspec (G_OBJECT (self), properties [PROP_LANGUAGE_NAME]);
 }
 
@@ -473,6 +525,8 @@ editor_page_set_document (EditorPage     *self,
 
       gtk_text_view_set_buffer (GTK_TEXT_VIEW (self->view),
                                 GTK_TEXT_BUFFER (document));
+
+      self->markdown_styler = editor_markdown_styler_new (document);
 
       g_signal_connect_object (document,
                                "notify::loading",
@@ -971,6 +1025,7 @@ editor_page_dispose (GObject *object)
 
   g_clear_object (&self->bottom_bars);
   g_clear_object (&self->infobar);
+  g_clear_object (&self->markdown_styler);
 
   gtk_widget_dispose_template (GTK_WIDGET (self), EDITOR_TYPE_PAGE);
 

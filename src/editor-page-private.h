@@ -25,6 +25,7 @@
 #include "editor-animation.h"
 #include "editor-document-private.h"
 #include "editor-info-bar-private.h"
+#include "editor-markdown-styler.h"
 #include "editor-page.h"
 #include "editor-page-settings.h"
 #include "editor-path-private.h"
@@ -43,6 +44,7 @@ struct _EditorPage
   GCancellable        *cancellable;
 
   EditorDocument      *document;
+  EditorMarkdownStyler *markdown_styler;
   EditorPageSettings  *settings;
   GBindingGroup       *settings_bindings;
 
@@ -72,6 +74,8 @@ struct _EditorPage
 
   guint                close_requested : 1;
   guint                moving : 1;
+  guint                markdown_active : 1;
+  guint                saved_highlight_syntax : 1;
 };
 
 void          _editor_page_class_actions_init     (EditorPageClass      *klass);

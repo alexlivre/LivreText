@@ -26,6 +26,7 @@
 #include "editor-encoding-dialog.h"
 #include "editor-info-bar-private.h"
 #include "editor-page-private.h"
+#include "editor-session-private.h"
 #include "editor-window.h"
 
 typedef enum
@@ -102,7 +103,8 @@ editor_info_bar_update (EditorInfoBar *self)
           title = _("File Has Changed on Disk");
           button = _("_Discard and Reload");
         }
-      else if (_editor_document_get_was_restored (self->document))
+      else if (_editor_document_get_was_restored (self->document) &&
+               !_editor_session_get_restore_pages (EDITOR_SESSION_DEFAULT))
         {
           if (editor_document_get_file (self->document) == NULL)
             {

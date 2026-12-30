@@ -32,6 +32,9 @@ const PangoFontDescription *editor_source_view_get_font_desc      (EditorSourceV
 void                        editor_source_view_set_font_desc      (EditorSourceView           *self,
                                                                    const PangoFontDescription *font_desc);
 double                      editor_source_view_get_zoom_level     (EditorSourceView           *self);
+gboolean                    editor_source_view_get_markdown_mode  (EditorSourceView           *self);
+void                        editor_source_view_set_markdown_mode  (EditorSourceView           *self,
+                                                                   gboolean                    markdown_mode);
 void                        editor_source_view_prepend_extra_menu (EditorSourceView           *self,
                                                                    GMenuModel                 *extra_menu);
 void                        editor_source_view_jump_to_iter       (GtkTextView                *text_view,

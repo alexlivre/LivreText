@@ -61,6 +61,12 @@ typedef struct
 
 typedef struct
 {
+  Selection  sel;
+  char      *language_id;
+} RestoreState;
+
+typedef struct
+{
   char *uri;
   GDateTime *age;
 } Recent;
@@ -142,7 +148,15 @@ selection_from_variant (Selection *selection,
   return FALSE;
 }
 
+static void
+restore_state_free (RestoreState *state)
+{
+  g_clear_pointer (&state->language_id, g_free);
+  g_slice_free (RestoreState, state);
+}
+
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (Selection, selection_free);
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (RestoreState, restore_state_free);
 
 static gchar *
 get_bookmarks_filename (void)
@@ -1018,10 +1032,10 @@ editor_session_save_for_shutdown_cb (GObject      *object,
   if (!editor_session_save_finish (self, result, &error))
     g_warning ("Failed to save session: %s", error->message);
 
-  /* Ensure that we don't spin here on shutdown if we have some
-   * out of control text validation going on.
+  /* Ensure that we wait for all in-flight saves (including an
+   * autosave that may have started right before close) before exiting.
    */
-  g_application_quit (g_application_get_default ());
+  _editor_session_request_quit (self);
 }
 
 void
@@ -1254,6 +1268,24 @@ editor_session_save_draft_cb (GObject      *object,
                                          g_steal_pointer (&task));
 }
 
+static void
+editor_session_save_notify_completed_cb (EditorSession *self,
+                                         GParamSpec    *pspec,
+                                         GTask         *task)
+{
+  g_assert (EDITOR_IS_SESSION (self));
+  g_assert (G_IS_TASK (task));
+  g_assert (self->active_saves > 0);
+
+  self->active_saves--;
+
+  if (self->active_saves == 0 && self->quit_when_saved)
+    {
+      self->quit_when_saved = FALSE;
+      g_application_quit (g_application_get_default ());
+    }
+}
+
 void
 editor_session_save_async (EditorSession       *self,
                            gboolean             shutting_down,
@@ -1315,6 +1347,13 @@ editor_session_save_async (EditorSession       *self,
   task = g_task_new (self, cancellable, callback, user_data);
   g_task_set_source_tag (task, editor_session_save_async);
   g_task_set_task_data (task, state, (GDestroyNotify) editor_session_save_free);
+
+  self->active_saves++;
+  g_signal_connect_object (task,
+                           "notify::completed",
+                           G_CALLBACK (editor_session_save_notify_completed_cb),
+                           self,
+                           G_CONNECT_SWAPPED);
 
   drafts_dir = g_build_filename (g_get_user_data_dir (), APP_ID, "drafts", NULL);
   g_mkdir_with_parents (drafts_dir, 0750);
@@ -1529,25 +1568,34 @@ editor_session_load_cb (GObject      *object,
                         gpointer      user_data)
 {
   EditorDocument *document = (EditorDocument *)object;
-  g_autoptr(Selection) sel = user_data;
+  g_autoptr(RestoreState) state = user_data;
   g_autoptr(GError) error = NULL;
   GtkTextIter begin, end;
 
   g_assert (EDITOR_IS_DOCUMENT (document));
   g_assert (G_IS_ASYNC_RESULT (result));
-  g_assert (sel != NULL);
+  g_assert (state != NULL);
 
   if (!_editor_document_load_finish (document, result, &error))
     g_warning ("Failed to load document: %s", error->message);
 
+  if (state->language_id != NULL)
+    {
+      GtkSourceLanguageManager *lm = gtk_source_language_manager_get_default ();
+      GtkSourceLanguage *language = gtk_source_language_manager_get_language (lm, state->language_id);
+
+      if (language != NULL)
+        gtk_source_buffer_set_language (GTK_SOURCE_BUFFER (document), language);
+    }
+
   gtk_text_buffer_get_iter_at_line_offset (GTK_TEXT_BUFFER (document),
                                            &begin,
-                                           sel->begin.line,
-                                           sel->begin.line_offset);
+                                           state->sel.begin.line,
+                                           state->sel.begin.line_offset);
   gtk_text_buffer_get_iter_at_line_offset (GTK_TEXT_BUFFER (document),
                                            &end,
-                                           sel->end.line,
-                                           sel->end.line_offset);
+                                           state->sel.end.line,
+                                           state->sel.end.line_offset);
   gtk_text_buffer_select_range (GTK_TEXT_BUFFER (document), &begin, &end);
 }
 
@@ -1669,7 +1717,9 @@ editor_session_restore_v1_pages (EditorSession *self,
       EditorPage *epage = NULL;
       const char *draft_id;
       const char *charset;
+      const char *language_id;
       const char *uri;
+      RestoreState *restore_state;
       gboolean is_active;
       Selection sel;
       guint line;
@@ -1680,6 +1730,9 @@ editor_session_restore_v1_pages (EditorSession *self,
 
       if (!g_variant_lookup (page, "uri", "&s", &uri))
         uri = NULL;
+
+      if (!g_variant_lookup (page, "language", "&s", &language_id) || !language_id[0])
+        language_id = NULL;
 
       if (g_variant_lookup (page, "encoding", "&s", &charset) && charset[0])
         encoding = gtk_source_encoding_get_from_charset (charset);
@@ -1707,8 +1760,22 @@ editor_session_restore_v1_pages (EditorSession *self,
           g_file_is_native (file) &&
           !g_file_query_exists (file, NULL))
         {
+          gboolean has_draft = FALSE;
+
+          if (draft_id != NULL)
+            {
+              g_autofree char *draft_path = g_build_filename (g_get_user_data_dir (),
+                                                              APP_ID,
+                                                              "drafts",
+                                                              draft_id,
+                                                              NULL);
+              has_draft = g_file_test (draft_path, G_FILE_TEST_EXISTS);
+            }
+
           g_clear_object (&file);
-          continue;
+
+          if (!has_draft)
+            continue;
         }
 
       /* If the file was also requested from command line arguments
@@ -1732,11 +1799,15 @@ editor_session_restore_v1_pages (EditorSession *self,
       epage = editor_page_new_for_document (document);
       editor_session_add_page (self, window, epage);
 
+      restore_state = g_slice_new0 (RestoreState);
+      restore_state->sel = sel;
+      restore_state->language_id = g_strdup (language_id);
+
       _editor_document_load_async (document,
                                    window,
                                    _editor_page_get_cancellable (epage),
                                    editor_session_load_cb,
-                                   g_slice_dup (Selection, &sel));
+                                   restore_state);
 
       if (is_active)
         active = epage;
@@ -2502,6 +2573,25 @@ _editor_session_set_restore_pages (EditorSession *self,
     }
 
   self->restore_pages = !!restore_pages;
+}
+
+gboolean
+_editor_session_get_restore_pages (EditorSession *self)
+{
+  g_return_val_if_fail (EDITOR_IS_SESSION (self), FALSE);
+
+  return self->restore_pages;
+}
+
+void
+_editor_session_request_quit (EditorSession *self)
+{
+  g_return_if_fail (EDITOR_IS_SESSION (self));
+
+  if (self->active_saves == 0)
+    g_application_quit (g_application_get_default ());
+  else
+    self->quit_when_saved = TRUE;
 }
 
 /**

@@ -44,6 +44,7 @@ struct _EditorSourceView
   int font_scale;
   double line_height;
   guint overscroll_source;
+  guint markdown_mode : 1;
 };
 
 G_DEFINE_TYPE (EditorSourceView, editor_source_view, GTK_SOURCE_TYPE_VIEW)
@@ -53,6 +54,7 @@ enum {
   PROP_FONT_DESC,
   PROP_FONT_SCALE,
   PROP_LINE_HEIGHT,
+  PROP_MARKDOWN_MODE,
   PROP_ZOOM_LEVEL,
   N_PROPS
 };
@@ -128,7 +130,11 @@ editor_source_view_update_css (EditorSourceView *self)
       g_string_append (str, font_css);
     }
 
-  g_ascii_dtostr (line_height_str, sizeof line_height_str, self->line_height);
+  if (self->markdown_mode)
+    g_string_append (str, "\nfont-family: sans-serif;\n");
+
+  g_ascii_dtostr (line_height_str, sizeof line_height_str,
+                  self->markdown_mode ? MAX (self->line_height, 1.5) : self->line_height);
   line_height_str[6] = 0;
   g_string_append_printf (str, "\nline-height: %s;\n", line_height_str);
 
@@ -615,6 +621,10 @@ editor_source_view_get_property (GObject    *object,
       g_value_set_double (value, self->line_height);
       break;
 
+    case PROP_MARKDOWN_MODE:
+      g_value_set_boolean (value, editor_source_view_get_markdown_mode (self));
+      break;
+
     case PROP_ZOOM_LEVEL:
       g_value_set_double (value, editor_source_view_get_zoom_level (self));
       break;
@@ -649,6 +659,10 @@ editor_source_view_set_property (GObject      *object,
       editor_source_view_update_css (self);
       break;
 
+    case PROP_MARKDOWN_MODE:
+      editor_source_view_set_markdown_mode (self, g_value_get_boolean (value));
+      break;
+
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
     }
@@ -677,6 +691,13 @@ editor_source_view_class_init (EditorSourceViewClass *klass)
                          "The line height of all lines",
                          0.5, 10.0, 1.2,
                          (G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS));
+
+  properties [PROP_MARKDOWN_MODE] =
+    g_param_spec_boolean ("markdown-mode",
+                          "Markdown Mode",
+                          "Use prose styling for Markdown documents",
+                          FALSE,
+                          (G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS));
 
   properties [PROP_FONT_DESC] =
     g_param_spec_boxed ("font-desc",
@@ -839,6 +860,30 @@ editor_source_view_get_zoom_level (EditorSourceView *self)
   alt_size = MAX (1, size + self->font_scale);
 
   return (double)alt_size / (double)size;
+}
+
+gboolean
+editor_source_view_get_markdown_mode (EditorSourceView *self)
+{
+  g_return_val_if_fail (EDITOR_IS_SOURCE_VIEW (self), FALSE);
+
+  return self->markdown_mode;
+}
+
+void
+editor_source_view_set_markdown_mode (EditorSourceView *self,
+                                      gboolean          markdown_mode)
+{
+  g_return_if_fail (EDITOR_IS_SOURCE_VIEW (self));
+
+  markdown_mode = !!markdown_mode;
+
+  if (self->markdown_mode != markdown_mode)
+    {
+      self->markdown_mode = markdown_mode;
+      editor_source_view_update_css (self);
+      g_object_notify_by_pspec (G_OBJECT (self), properties [PROP_MARKDOWN_MODE]);
+    }
 }
 
 void
