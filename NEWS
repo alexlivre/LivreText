@@ -1,3 +1,13 @@
+# LivreText 1.0.0 (2026-12-30)
+
+* First public release of LivreText, unofficial fork based on GNOME Text Editor (52.alpha / 51.0)
+* Hot exit: close windows (`×` / `Alt+F4`) or quit (`Ctrl+Q`) without save prompts when session restore is enabled; individual tab close (`Ctrl+W`) still prompts
+* Full session restore: preserves tab order, unsaved drafts, active tab, cursor/selection, and syntax language, with restore banner hidden in normal hot-exit flow
+* Fixed shutdown race between periodic autosave and `g_application_quit()`
+* Preserved drafts if the underlying file on disk was moved or deleted between sessions
+* Minimalist inline Markdown styling for `.md` files (proportional font, scaled bold headings, bold, italic, strikethrough, inline/fenced code, lists, blockquotes, links, horizontal rules, dimmed markers; images stay as raw syntax text)
+* Independent versioning (`1.0.0`, `git describe --match "v*"`) and rebrand to `dev.alexlivre.LivreText`
+
 # Text Editor 51.0
 
 * Fix tooltip for subtitle when using document portal

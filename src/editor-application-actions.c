@@ -34,6 +34,7 @@
 #include "editor-window.h"
 
 static const gchar *developers[] = {
+  "Alex Santos (AlexLivre)",
   "Christian Hergert",
   "Christopher Davis",
   "Günther Wagner",
@@ -210,7 +211,7 @@ editor_application_actions_about_cb (GSimpleAction *action,
                          "issue-url", PACKAGE_BUGREPORTS,
                          "developers", developers,
                          "designers", designers,
-                         "copyright", "© 2020-2025 Christian Hergert, et al.",
+                         "copyright", "© 2020-2025 Christian Hergert, et al.\n© 2026 Alex Santos (AlexLivre)",
                          "documenters", documenters,
                          "license-type", GTK_LICENSE_GPL_3_0,
                          "translator-credits", _("translator-credits"),

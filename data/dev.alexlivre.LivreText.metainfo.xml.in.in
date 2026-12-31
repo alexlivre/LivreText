@@ -10,7 +10,7 @@
   <name>LivreText</name>
   <summary>Edit text files</summary>
   <description>
-    <p>LivreText is a simple text editor focused on session management and a clean default experience.</p>
+    <p>LivreText is a simple text editor focused on session management, hot exit (close without save prompts and restore all tabs), and clean inline Markdown styling.</p>
     <p>This is an unofficial fork based on GNOME Text Editor and is not affiliated with or endorsed by the GNOME Foundation.</p>
 	</description>
 
@@ -39,6 +39,15 @@
   </supports>
 
   <releases>
-    <release version="51.0" date="2026-09-14" type="development"/>
+    <release version="1.0.0" date="2026-12-30">
+      <description>
+        <ul>
+          <li>First public release of LivreText (v1.0.0)</li>
+          <li>Hot exit: close windows or quit without save prompts and restore open tabs, drafts, active tab, cursor, and syntax language</li>
+          <li>Minimalist inline Markdown styling for .md files while keeping raw text and image syntax intact</li>
+          <li>Full rebrand to dev.alexlivre.LivreText with isolated settings and data directories</li>
+        </ul>
+      </description>
+    </release>
   </releases>
 </component>
