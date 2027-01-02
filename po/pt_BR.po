@@ -1450,6 +1450,93 @@ msgstr "Alterna a quebra de texto"
 #~ msgid "Add to Dictionary"
 #~ msgstr "Adicionar dicionários"
 
+msgid "_Open…"
+msgstr "Abrir…"
+
+msgid "Open Files (Ctrl+O)"
+msgstr "Abrir arquivos (Ctrl+O)"
+
+msgid "Recently Used Documents (Ctrl+K)"
+msgstr "Documentos usados recentemente (Ctrl+K)"
+
+msgid "Show Open Tabs"
+msgstr "Visão geral das abas"
+
+msgid "Show Open Tabs (Ctrl+Shift+O)"
+msgstr "Visão geral das abas (Ctrl+Shift+O)"
+
+msgid "Save (Ctrl+S)"
+msgstr "Salvar (Ctrl+S)"
+
+msgid "New Tab (Ctrl+T)"
+msgstr "Nova aba (Ctrl+T)"
+
+msgid "_File"
+msgstr "_Arquivo"
+
+msgid "_Edit"
+msgstr "_Editar"
+
+msgid "_View"
+msgstr "E_xibir"
+
+msgid "Reopen Closed Tab"
+msgstr "Reabrir última aba fechada"
+
+msgid "_Close Tab"
+msgstr "_Fechar aba"
+
+msgid "_Quit"
+msgstr "_Sair"
+
+msgid "_Undo"
+msgstr "_Desfazer"
+
+msgid "_Redo"
+msgstr "_Refazer"
+
+msgid "_Find…"
+msgstr "_Localizar…"
+
+msgid "_Replace…"
+msgstr "_Substituir…"
+
+msgid "Go to _Line…"
+msgstr "Ir para _linha…"
+
+msgid "Document _Language…"
+msgstr "_Linguagem do documento…"
+
+msgid "Document _Encoding…"
+msgstr "_Codificação do documento…"
+
+msgid "Zoom _In"
+msgstr "_Aumentar fonte"
+
+msgid "Zoom _Out"
+msgstr "_Diminuir fonte"
+
+msgid "_Reset Zoom"
+msgstr "_Restaurar tamanho da fonte"
+
+msgid "Document _Properties"
+msgstr "_Propriedades do documento"
+
+msgid "_Theme"
+msgstr "_Tema"
+
+msgid "Follow System"
+msgstr "Seguir sistema"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "A_bout LivreText"
+msgstr "_Sobre o LivreText"
+
 #~ msgid "Ignore"
 #~ msgstr "Ignorar"
 

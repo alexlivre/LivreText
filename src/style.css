@@ -195,3 +195,39 @@ page positionlabel:backdrop {
 row.location.property .subtitle {
   filter: none;
 }
+
+/* Desktop menu bar and Notepad-style tab strip */
+window.dev-alexlivre-LivreText .lt-menu {
+  background: transparent;
+  color: inherit;
+  border: none;
+  box-shadow: none;
+}
+window.dev-alexlivre-LivreText .lt-menu > item {
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+window.dev-alexlivre-LivreText .lt-menu > item:hover,
+window.dev-alexlivre-LivreText .lt-menu > item:selected {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+window.dev-alexlivre-LivreText .lt-tabs {
+  background-color: var(--headerbar-bg-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--window-fg-color) 12%, transparent);
+}
+window.dev-alexlivre-LivreText .lt-tabs tabbar .box,
+window.dev-alexlivre-LivreText .lt-tabs scrolledwindow,
+window.dev-alexlivre-LivreText .lt-tabs viewport {
+  background: transparent;
+}
+window.dev-alexlivre-LivreText .lt-tabs .lt-add-tab {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  margin: 0 4px;
+  border-radius: 7px;
+}
+window.dev-alexlivre-LivreText .lt-tabs .lt-add-tab:hover {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}

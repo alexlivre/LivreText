@@ -336,6 +336,8 @@ editor_window_notify_selected_page_cb (EditorWindow *self,
   g_binding_group_set_source (self->page_bindings, page);
   gtk_widget_set_sensitive (GTK_WIDGET (self->narrow_map_button), page != NULL);
   g_signal_group_set_target (self->page_signals, page);
+  g_signal_group_set_target (self->buffer_signals,
+                             page != NULL ? editor_page_get_document (page) : NULL);
   editor_statusbar_bind_page (self->statusbar, page);
 
   _editor_window_actions_update (self, page);
@@ -596,7 +598,6 @@ editor_window_constructed (GObject *object)
 {
   EditorWindow *self = (EditorWindow *)object;
   EditorSession *session;
-  GtkPopover *popover;
   GtkSettings *gtk_settings;
 
   g_assert (EDITOR_IS_WINDOW (self));
@@ -609,14 +610,6 @@ editor_window_constructed (GObject *object)
                           self->open_view, "model",
                           G_BINDING_SYNC_CREATE);
 
-  popover = gtk_menu_button_get_popover (self->primary_menu_button);
-  gtk_popover_menu_add_child (GTK_POPOVER_MENU (popover),
-                              _editor_theme_selector_new (),
-                              "theme");
-
-  gtk_popover_menu_add_child (GTK_POPOVER_MENU (popover),
-                              editor_window_create_zoom_controls (self),
-                              "zoom");
   editor_menu_view_set_create_custom_func (self->primary_menu_view,
                                            editor_window_create_custom_menu_widget,
                                            self);
@@ -1058,6 +1051,7 @@ editor_window_dispose (GObject *object)
 
   g_binding_group_set_source (self->page_bindings, NULL);
   g_signal_group_set_target (self->page_signals, NULL);
+  g_signal_group_set_target (self->buffer_signals, NULL);
 
   if (self->inhibit_cookie != 0)
     {
@@ -1078,6 +1072,7 @@ editor_window_finalize (GObject *object)
 
   g_clear_object (&self->page_bindings);
   g_clear_object (&self->page_signals);
+  g_clear_object (&self->buffer_signals);
   g_clear_object (&self->cancellable);
   g_clear_pointer (&self->closed_items, g_array_unref);
 
@@ -1193,7 +1188,7 @@ editor_window_class_init (EditorWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, open_bottom_sheet);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, open_menu_button);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, open_view);
-  gtk_widget_class_bind_template_child (widget_class, EditorWindow, primary_menu_button);
+  gtk_widget_class_bind_template_child (widget_class, EditorWindow, menu_bar);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, primary_menu_view);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, primary_menu_bottom_sheet);
   gtk_widget_class_bind_template_child (widget_class, EditorWindow, search_bar_container);
@@ -1239,6 +1234,7 @@ editor_window_class_init (EditorWindowClass *klass)
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_n, GDK_CONTROL_MASK | GDK_SHIFT_MASK, "page.move-to-new-window", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_f, GDK_CONTROL_MASK, "page.begin-search", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_h, GDK_CONTROL_MASK, "page.begin-replace", NULL);
+  gtk_widget_class_add_binding_action (widget_class, GDK_KEY_F9, 0, "win.toggle-properties", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_F10, 0, "win.show-primary-menu", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_comma, GDK_CONTROL_MASK, "win.show-preferences", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_question, GDK_CONTROL_MASK, "win.alternate-help-overlay", NULL);
@@ -1282,6 +1278,8 @@ editor_window_init (EditorWindow *self)
   self->closed_items = g_array_new (FALSE, FALSE, sizeof (ClosedItem));
   g_array_set_clear_func (self->closed_items, closed_item_clear);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.undo-close-page", FALSE);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.fullscreen", TRUE);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.unfullscreen", FALSE);
 
   g_signal_connect (self,
                     "notify::focus-widget",
@@ -1289,13 +1287,34 @@ editor_window_init (EditorWindow *self)
                     NULL);
 
   gtk_window_set_title (GTK_WINDOW (self), _(PACKAGE_NAME));
-  gtk_window_set_default_size (GTK_WINDOW (self), 700, 520);
+  gtk_window_set_default_size (GTK_WINDOW (self), 1040, 680);
 
   adw_tab_view_remove_shortcuts (self->tab_view,
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_END |
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_HOME |
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_SHIFT_END |
                                  ADW_TAB_VIEW_SHORTCUT_CONTROL_SHIFT_HOME);
+
+  /* Let regular tabs determine the natural width so the inline + button stays
+   * immediately beside the last tab, while still scrolling on overflow.
+   */
+  {
+    GtkWidget *revealer = gtk_widget_get_first_child (GTK_WIDGET (self->tab_bar));
+    GtkWidget *box = revealer != NULL ? gtk_widget_get_first_child (revealer) : NULL;
+
+    for (GtkWidget *child = box != NULL ? gtk_widget_get_first_child (box) : NULL;
+         child != NULL;
+         child = gtk_widget_get_next_sibling (child))
+      {
+        if (g_strcmp0 (gtk_widget_get_css_name (child), "scrolledwindow") == 0 &&
+            !gtk_widget_has_css_class (child, "pinned"))
+          {
+            gtk_scrolled_window_set_propagate_natural_width (GTK_SCROLLED_WINDOW (child), TRUE);
+            gtk_scrolled_window_set_min_content_width (GTK_SCROLLED_WINDOW (child), 0);
+            break;
+          }
+      }
+  }
 
   self->settings = g_settings_new ("dev.alexlivre.LivreText");
 
@@ -1369,6 +1388,18 @@ editor_window_init (EditorWindow *self)
   g_signal_group_connect_object (self->page_signals,
                                  "notify::subtitle",
                                  G_CALLBACK (update_subtitle_visibility_cb),
+                                 self,
+                                 G_CONNECT_SWAPPED);
+
+  self->buffer_signals = g_signal_group_new (EDITOR_TYPE_DOCUMENT);
+  g_signal_group_connect_object (self->buffer_signals,
+                                 "notify::can-undo",
+                                 G_CALLBACK (editor_window_update_actions),
+                                 self,
+                                 G_CONNECT_SWAPPED);
+  g_signal_group_connect_object (self->buffer_signals,
+                                 "notify::can-redo",
+                                 G_CALLBACK (editor_window_update_actions),
                                  self,
                                  G_CONNECT_SWAPPED);
 

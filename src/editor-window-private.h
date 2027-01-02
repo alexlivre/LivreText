@@ -49,8 +49,8 @@ struct _EditorWindow
   GtkStack             *stack;
   GtkMenuButton        *open_menu_button;
   EditorOpenView       *open_view;
+  GtkPopoverMenuBar    *menu_bar;
   GtkMenuButton        *options_menu;
-  GtkMenuButton        *primary_menu_button;
   EditorMenuView       *primary_menu_view;
   AdwBottomSheet       *primary_menu_bottom_sheet;
   GtkMenuButton        *export_menu;
@@ -69,6 +69,7 @@ struct _EditorWindow
   /* Owned References */
   GBindingGroup        *page_bindings;
   GSignalGroup         *page_signals;
+  GSignalGroup         *buffer_signals;
   GSettings            *settings;
   GArray               *closed_items;
 

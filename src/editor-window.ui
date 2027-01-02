@@ -9,7 +9,7 @@
     </style>
     <child>
       <object class="AdwBreakpoint">
-        <condition>max-width: 500sp</condition>
+        <condition>max-width: 620sp</condition>
         <setter object="multi_layout" property="layout-name">narrow</setter>
         <setter object="open_view" property="narrow">true</setter>
       </object>
@@ -118,37 +118,12 @@
                 <property name="vexpand">true</property>
               </object>
             </child>
-            <child type="new_button">
-              <object class="GtkButton" id="new_button">
-                <property name="action-name">session.new-draft</property>
-                <property name="icon-name">tab-new-symbolic</property>
-                <property name="tooltip-text" translatable="yes">New Tab</property>
-              </object>
-            </child>
-            <child type="primary_menu_button">
-              <object class="GtkMenuButton" id="primary_menu_button">
-                <property name="tooltip-text" translatable="yes">Main Menu</property>
-                <property name="icon-name">open-menu-symbolic</property>
-                <property name="menu-model">primary_menu_model</property>
-              </object>
-            </child>
             <child type="properties_button">
               <object class="GtkToggleButton" id="properties_button">
                 <property name="tooltip-text" translatable="yes">Document Properties</property>
                 <property name="icon-name">info-outline</property>
                 <property name="active" bind-source="EditorWindow" bind-property="show-properties" bind-flags="bidirectional|sync-create"/>
                 <property name="sensitive" bind-source="EditorWindow" bind-property="can-show-properties" bind-flags="sync-create"/>
-                <child>
-                  <object class="GtkShortcutController">
-                    <property name="scope">managed</property>
-                    <child>
-                      <object class="GtkShortcut">
-                        <property name="trigger">F9</property>
-                        <property name="action">activate</property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
               </object>
             </child>
             <child type="properties_panel">
@@ -159,8 +134,34 @@
               </object>
             </child>
             <child type="tab_bar">
-              <object class="AdwTabBar" id="tab_bar">
-                <property name="view">tab_view</property>
+              <object class="GtkBox" id="tab_strip">
+                <property name="orientation">horizontal</property>
+                <style>
+                  <class name="lt-tabs"/>
+                </style>
+                <child>
+                  <object class="AdwTabBar" id="tab_bar">
+                    <property name="view">tab_view</property>
+                    <property name="autohide">false</property>
+                    <property name="expand-tabs">false</property>
+                    <property name="hexpand">true</property>
+                    <property name="halign">start</property>
+                    <property name="end-action-widget">
+                      <object class="GtkButton" id="new_tab_button">
+                        <property name="action-name">session.new-draft</property>
+                        <property name="icon-name">list-add-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">New Tab (Ctrl+T)</property>
+                        <accessibility>
+                          <property name="label" translatable="yes">New Tab</property>
+                        </accessibility>
+                        <style>
+                          <class name="flat"/>
+                          <class name="lt-add-tab"/>
+                        </style>
+                      </object>
+                    </property>
+                  </object>
+                </child>
               </object>
             </child>
             <child type="statusbar">
@@ -237,9 +238,14 @@
                         </property>
                         <child type="start">
                           <object class="GtkMenuButton" id="open_menu_button">
-                            <property name="label" translatable="yes">_Open</property>
-                            <property name="use-underline">true</property>
-                            <property name="tooltip-text" translatable="yes">Recently Used Documents</property>
+                            <property name="icon-name">document-open-recent-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Recently Used Documents (Ctrl+K)</property>
+                            <accessibility>
+                              <property name="label" translatable="yes">Recently Used Documents</property>
+                            </accessibility>
+                            <style>
+                              <class name="flat"/>
+                            </style>
                             <property name="popover">
                               <object class="GtkPopover">
                                 <style>
@@ -255,8 +261,19 @@
                           </object>
                         </child>
                         <child type="start">
-                          <object class="AdwLayoutSlot">
-                            <property name="id">new_button</property>
+                          <object class="GtkButton" id="open_button">
+                            <property name="label" translatable="yes">_Open…</property>
+                            <property name="use-underline">true</property>
+                            <property name="action-name">win.open</property>
+                            <property name="tooltip-text" translatable="yes">Open Files (Ctrl+O)</property>
+                          </object>
+                        </child>
+                        <child type="start">
+                          <object class="GtkPopoverMenuBar" id="menu_bar">
+                            <property name="menu-model">desktop_menu_model</property>
+                            <style>
+                              <class name="lt-menu"/>
+                            </style>
                           </object>
                         </child>
                         <child type="end">
@@ -266,13 +283,29 @@
                           </object>
                         </child>
                         <child type="end">
-                          <object class="AdwLayoutSlot">
-                            <property name="id">primary_menu_button</property>
+                          <object class="GtkButton" id="save_button">
+                            <property name="icon-name">document-save-symbolic</property>
+                            <property name="action-name">page.save</property>
+                            <property name="tooltip-text" translatable="yes">Save (Ctrl+S)</property>
+                            <accessibility>
+                              <property name="label" translatable="yes">Save</property>
+                            </accessibility>
+                            <style>
+                              <class name="flat"/>
+                            </style>
                           </object>
                         </child>
                         <child type="end">
-                          <object class="AdwLayoutSlot">
-                            <property name="id">properties_button</property>
+                          <object class="GtkButton" id="overview_button">
+                            <property name="icon-name">view-grid-symbolic</property>
+                            <property name="action-name">overview.open</property>
+                            <property name="tooltip-text" translatable="yes">Show Open Tabs (Ctrl+Shift+O)</property>
+                            <accessibility>
+                              <property name="label" translatable="yes">Show Open Tabs</property>
+                            </accessibility>
+                            <style>
+                              <class name="flat"/>
+                            </style>
                           </object>
                         </child>
                       </object>
@@ -466,6 +499,187 @@
       </object>
     </child>
   </template>
+  <menu id="desktop_menu_model">
+    <submenu>
+      <attribute name="label" translatable="yes">_File</attribute>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">New Tab</attribute>
+          <attribute name="action">session.new-draft</attribute>
+          <attribute name="accel">&lt;control&gt;t</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_New Window</attribute>
+          <attribute name="action">app.new-window</attribute>
+          <attribute name="accel">&lt;control&gt;n</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Open…</attribute>
+          <attribute name="action">win.open</attribute>
+          <attribute name="accel">&lt;control&gt;o</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Reopen Closed Tab</attribute>
+          <attribute name="action">win.undo-close-page</attribute>
+          <attribute name="accel">&lt;control&gt;&lt;shift&gt;t</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_Save</attribute>
+          <attribute name="action">page.save</attribute>
+          <attribute name="accel">&lt;control&gt;s</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Save _As…</attribute>
+          <attribute name="action">page.save-as</attribute>
+          <attribute name="accel">&lt;control&gt;&lt;shift&gt;s</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Print…</attribute>
+          <attribute name="action">page.print</attribute>
+          <attribute name="accel">&lt;control&gt;p</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Discard Changes…</attribute>
+          <attribute name="action">page.discard-changes</attribute>
+          <attribute name="target" type="b">false</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Close Tab</attribute>
+          <attribute name="action">win.close-current-page</attribute>
+          <attribute name="accel">&lt;control&gt;w</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_Quit</attribute>
+          <attribute name="action">app.quit</attribute>
+          <attribute name="accel">&lt;control&gt;q</attribute>
+        </item>
+      </section>
+    </submenu>
+    <submenu>
+      <attribute name="label" translatable="yes">_Edit</attribute>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_Undo</attribute>
+          <attribute name="action">page.undo</attribute>
+          <attribute name="accel">&lt;control&gt;z</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Redo</attribute>
+          <attribute name="action">page.redo</attribute>
+          <attribute name="accel">&lt;control&gt;&lt;shift&gt;z</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">_Find…</attribute>
+          <attribute name="action">page.begin-search</attribute>
+          <attribute name="accel">&lt;control&gt;f</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Replace…</attribute>
+          <attribute name="action">page.begin-replace</attribute>
+          <attribute name="accel">&lt;control&gt;h</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Go to _Line…</attribute>
+          <attribute name="action">page.show-goto-line</attribute>
+          <attribute name="accel">&lt;control&gt;i</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">Document _Language…</attribute>
+          <attribute name="action">page.change-language</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Document _Encoding…</attribute>
+          <attribute name="action">page.change-encoding</attribute>
+        </item>
+      </section>
+    </submenu>
+    <submenu>
+      <attribute name="label" translatable="yes">_View</attribute>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">Zoom _In</attribute>
+          <attribute name="action">page.zoom-in</attribute>
+          <attribute name="accel">&lt;control&gt;plus</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Zoom _Out</attribute>
+          <attribute name="action">page.zoom-out</attribute>
+          <attribute name="accel">&lt;control&gt;minus</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Reset Zoom</attribute>
+          <attribute name="action">page.zoom-one</attribute>
+          <attribute name="accel">&lt;control&gt;0</attribute>
+        </item>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">Show Open Tabs</attribute>
+          <attribute name="action">overview.open</attribute>
+          <attribute name="accel">&lt;control&gt;&lt;shift&gt;o</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Document _Properties</attribute>
+          <attribute name="action">win.toggle-properties</attribute>
+          <attribute name="accel">F9</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Fullscreen</attribute>
+          <attribute name="action">win.fullscreen</attribute>
+          <attribute name="hidden-when">action-disabled</attribute>
+          <attribute name="accel">F11</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">Leave Fullscreen</attribute>
+          <attribute name="action">win.unfullscreen</attribute>
+          <attribute name="hidden-when">action-disabled</attribute>
+          <attribute name="accel">F11</attribute>
+        </item>
+        <submenu>
+          <attribute name="label" translatable="yes">_Theme</attribute>
+          <item>
+            <attribute name="label" translatable="yes">Follow System</attribute>
+            <attribute name="action">settings.style-variant</attribute>
+            <attribute name="target">follow</attribute>
+          </item>
+          <item>
+            <attribute name="label" translatable="yes">Light</attribute>
+            <attribute name="action">settings.style-variant</attribute>
+            <attribute name="target">light</attribute>
+          </item>
+          <item>
+            <attribute name="label" translatable="yes">Dark</attribute>
+            <attribute name="action">settings.style-variant</attribute>
+            <attribute name="target">dark</attribute>
+          </item>
+        </submenu>
+      </section>
+      <section>
+        <item>
+          <attribute name="label" translatable="yes">P_references</attribute>
+          <attribute name="action">win.show-preferences</attribute>
+          <attribute name="accel">&lt;control&gt;comma</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+          <attribute name="action">app.shortcuts</attribute>
+          <attribute name="accel">&lt;control&gt;question</attribute>
+        </item>
+        <item>
+          <attribute name="label" translatable="yes">A_bout LivreText</attribute>
+          <attribute name="action">app.about</attribute>
+        </item>
+      </section>
+    </submenu>
+  </menu>
   <menu id="primary_menu_model">
     <section>
       <item>

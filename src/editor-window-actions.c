@@ -414,7 +414,7 @@ editor_window_actions_show_primary_menu_cb (GtkWidget  *widget,
   if (g_strcmp0 ("narrow", adw_multi_layout_view_get_layout_name (self->multi_layout)) == 0)
     adw_bottom_sheet_set_open (self->primary_menu_bottom_sheet, TRUE);
   else
-    gtk_menu_button_popup (self->primary_menu_button);
+    gtk_widget_child_focus (GTK_WIDGET (self->menu_bar), GTK_DIR_TAB_FORWARD);
 }
 
 static void
@@ -619,6 +619,61 @@ editor_window_actions_page_zoom_one_cb (GtkWidget  *widget,
 }
 
 static void
+editor_window_actions_undo_cb (GtkWidget  *widget,
+                               const char *action_name,
+                               GVariant   *param)
+{
+  EditorWindow *self = (EditorWindow *)widget;
+  EditorPage *page;
+
+  g_assert (EDITOR_IS_WINDOW (self));
+
+  if ((page = editor_window_get_visible_page (self)))
+    {
+      EditorDocument *document = editor_page_get_document (page);
+
+      if (gtk_text_buffer_get_can_undo (GTK_TEXT_BUFFER (document)))
+        gtk_text_buffer_undo (GTK_TEXT_BUFFER (document));
+
+      editor_page_grab_focus (page);
+    }
+}
+
+static void
+editor_window_actions_redo_cb (GtkWidget  *widget,
+                               const char *action_name,
+                               GVariant   *param)
+{
+  EditorWindow *self = (EditorWindow *)widget;
+  EditorPage *page;
+
+  g_assert (EDITOR_IS_WINDOW (self));
+
+  if ((page = editor_window_get_visible_page (self)))
+    {
+      EditorDocument *document = editor_page_get_document (page);
+
+      if (gtk_text_buffer_get_can_redo (GTK_TEXT_BUFFER (document)))
+        gtk_text_buffer_redo (GTK_TEXT_BUFFER (document));
+
+      editor_page_grab_focus (page);
+    }
+}
+
+static void
+editor_window_actions_toggle_properties_cb (GtkWidget  *widget,
+                                            const char *action_name,
+                                            GVariant   *param)
+{
+  EditorWindow *self = (EditorWindow *)widget;
+
+  g_assert (EDITOR_IS_WINDOW (self));
+
+  if (self->visible_page != NULL)
+    g_object_set (self, "show-properties", !self->show_properties, NULL);
+}
+
+static void
 editor_window_actions_page_action_cb (GtkWidget  *widget,
                                       const char *action_name,
                                       GVariant   *parameter)
@@ -634,8 +689,16 @@ _editor_window_class_actions_init (EditorWindowClass *klass)
 {
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
+  gtk_widget_class_install_action (widget_class, "page.show-goto-line", NULL,
+                                   editor_window_actions_page_action_cb);
   gtk_widget_class_install_action (widget_class, "page.goto-line", NULL,
                                    editor_window_actions_page_action_cb);
+  gtk_widget_class_install_action (widget_class, "page.undo", NULL,
+                                   editor_window_actions_undo_cb);
+  gtk_widget_class_install_action (widget_class, "page.redo", NULL,
+                                   editor_window_actions_redo_cb);
+  gtk_widget_class_install_action (widget_class, "win.toggle-properties", NULL,
+                                   editor_window_actions_toggle_properties_cb);
   gtk_widget_class_install_action (widget_class,
                                    "session.new-draft",
                                    NULL,
@@ -785,6 +848,8 @@ _editor_window_actions_update (EditorWindow *self,
   gboolean externally_modified = FALSE;
   gboolean has_page = FALSE;
   gboolean can_save = FALSE;
+  gboolean can_undo = FALSE;
+  gboolean can_redo = FALSE;
   gboolean modified = FALSE;
   gboolean draft = FALSE;
   int font_scale = 0;
@@ -798,6 +863,8 @@ _editor_window_actions_update (EditorWindow *self,
 
       has_page = TRUE;
       can_save = editor_page_get_can_save (page);
+      can_undo = gtk_text_buffer_get_can_undo (GTK_TEXT_BUFFER (document));
+      can_redo = gtk_text_buffer_get_can_redo (GTK_TEXT_BUFFER (document));
       modified = editor_page_get_is_modified (page);
       draft = editor_page_is_draft (page);
       externally_modified = editor_document_get_externally_modified (document);
@@ -806,12 +873,16 @@ _editor_window_actions_update (EditorWindow *self,
 
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.close-current-page", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.close-other-pages", has_page);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.toggle-properties", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.change-language", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.discard-changes", externally_modified || (modified && !draft));
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.print", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.change-encoding", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.save", can_save);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.save-as", has_page);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.undo", can_undo);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.redo", can_redo);
+  gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.show-goto-line", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.copy-all", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.begin-replace", has_page);
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "page.begin-search", has_page);
